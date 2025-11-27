@@ -1,0 +1,185 @@
+===============================================
+HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY RECRUITMENT APP
+===============================================
+
+📋 YÊU CẦU HỆ THỐNG:
+- Windows 10/11
+- Visual Studio 2022 (đã có)
+- XAMPP (đã có)
+- Flutter SDK
+- Git
+
+===============================================
+BƯỚC 1: CÀI ĐẶT FLUTTER SDK
+===============================================
+
+1. Tải Flutter SDK:
+   - Vào: https://flutter.dev/docs/get-started/install/windows
+   - Tải file flutter_windows_3.x.x-stable.zip
+   - Giải nén vào C:\flutter
+
+2. Thêm Flutter vào PATH:
+   - Mở System Properties → Environment Variables
+   - Thêm C:\flutter\bin vào System PATH
+   - Mở CMD mới và chạy: flutter --version
+
+3. Cài đặt dependencies:
+   flutter doctor
+   
+   Nếu thiếu Visual Studio components:
+   flutter doctor --android-licenses
+
+===============================================
+BƯỚC 2: CÀI ĐẶT PROJECT
+===============================================
+
+1. Clone hoặc copy project:
+   git clone [URL_REPO] hoặc copy thư mục duan_mobile_app
+
+2. Mở terminal trong thư mục project:
+   cd D:\duan_mobile_app\flutter_app
+
+3. Cài đặt dependencies:
+   flutter pub get
+
+===============================================
+BƯỚC 3: CẤU HÌNH XAMPP
+===============================================
+
+1. Khởi động XAMPP:
+   - Mở XAMPP Control Panel
+   - Start Apache và MySQL
+
+2. Copy backend vào htdocs:
+   - Copy thư mục backend_php_api vào D:\Xampp\htdocs\
+   - Hoặc tạo symbolic link:
+     mklink /D D:\Xampp\htdocs\backend_php_api D:\duan_mobile_app\backend_php_api
+
+3. Import database:
+   - Mở phpMyAdmin: http://localhost/phpmyadmin
+   - Tạo database mới: recruitment_app
+   - Import file: database/recruitment_app.sql
+
+4. Kiểm tra backend:
+   - Mở: http://localhost/backend_php_api/test
+   - Nếu thấy JSON response thì OK
+
+===============================================
+BƯỚC 4: CẤU HÌNH FLUTTER APP
+===============================================
+
+1. Kiểm tra IP máy tính:
+   ipconfig
+   Ghi nhớ IPv4 Address (ví dụ: 192.168.1.100)
+
+2. Cập nhật API URL trong Flutter:
+   Mở file: flutter_app/lib/core/constants.dart
+   
+   Thay đổi:
+   static const String apiBaseUrl = 'http://localhost/backend_php_api';
+   
+   Thành IP của máy tính:
+   static const String apiBaseUrl = 'http://192.168.1.100/backend_php_api';
+
+===============================================
+BƯỚC 5: CHẠY APP
+===============================================
+
+1. Kiểm tra Flutter:
+   flutter doctor
+   flutter devices
+
+2. Chạy app trên Windows:
+   flutter run -d windows
+
+3. Nếu có lỗi build:
+   flutter clean
+   flutter pub get
+   flutter run -d windows
+
+===============================================
+BƯỚC 6: TEST APP
+===============================================
+
+1. Đăng ký tài khoản mới:
+   - Email: test@example.com
+   - Password: 123456
+   - Role: Candidate
+
+2. Đăng nhập và test các chức năng:
+   - Xem danh sách việc làm
+   - Cập nhật hồ sơ cá nhân
+   - Upload avatar và CV
+
+===============================================
+TROUBLESHOOTING
+===============================================
+
+❌ Lỗi "Building with plugins requires symlink support":
+   - Mở Settings: start ms-settings:developers
+   - Bật "Developer Mode" 
+   - Restart máy tính
+   - Chạy lại: flutter run -d windows
+
+❌ Lỗi "No devices found":
+   - Chạy: flutter config --enable-windows-desktop
+   - Restart VS Code/IDE
+
+❌ Lỗi "Connection refused":
+   - Kiểm tra XAMPP đang chạy
+   - Kiểm tra IP trong constants.dart
+   - Kiểm tra Windows Firewall
+
+❌ Lỗi "Database connection failed":
+   - Kiểm tra MySQL đang chạy
+   - Kiểm tra database đã import
+   - Kiểm tra credentials trong Database.php
+
+❌ Lỗi build Flutter:
+   - Chạy: flutter clean
+   - Chạy: flutter pub get
+   - Restart IDE
+
+❌ App không hiển thị đúng:
+   - Hot reload: r
+   - Hot restart: R
+   - Full restart: q rồi flutter run lại
+
+===============================================
+THÔNG TIN QUAN TRỌNG
+===============================================
+
+📁 Cấu trúc project:
+duan_mobile_app/
+├── backend_php_api/     (PHP Backend)
+├── database/            (SQL files)
+├── flutter_app/         (Flutter Frontend)
+└── README.md
+
+🌐 URLs quan trọng:
+- Backend API: http://localhost/backend_php_api
+- phpMyAdmin: http://localhost/phpmyadmin
+- Test API: http://localhost/backend_php_api/test
+
+🔑 Tài khoản test:
+- Admin: admin@demo.com / admin123
+- Candidate: cuong@demo.com / admin123
+- Employer: employer@demo.com / admin123
+
+📱 Chạy trên điện thoại:
+- Kết nối điện thoại qua USB
+- Bật USB Debugging
+- Chạy: flutter run
+- Hoặc dùng IP thay vì localhost
+
+===============================================
+LIÊN HỆ HỖ TRỢ
+===============================================
+
+Nếu gặp vấn đề:
+1. Kiểm tra lại từng bước
+2. Xem log lỗi trong terminal
+3. Kiểm tra XAMPP và Flutter đang chạy
+4. Restart máy tính nếu cần
+
+Chúc bạn thành công! 🎉
